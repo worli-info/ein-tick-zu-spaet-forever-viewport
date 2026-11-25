@@ -1,0 +1,16 @@
+name: Lua tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  lua:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: sudo apt-get update && sudo apt-get install -y lua5.1 lua5.4
+      - run: lua5.4 tests/test-localization.lua .
+      - run: |
+          luac5.1 -p EinTickZuSpaetForeverViewport.lua
+          luac5.1 -p Locales.lua

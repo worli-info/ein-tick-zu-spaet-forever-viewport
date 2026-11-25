@@ -1,3 +1,4 @@
 *.zip
 *.luac
 .DS_Store
+.release/

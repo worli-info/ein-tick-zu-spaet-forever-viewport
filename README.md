@@ -146,3 +146,37 @@ ist, im Chat eingeben:
 ```
 
 Alternativ das Addon in der Charakterauswahl deaktivieren.
+
+## Maintainer releases
+
+GitHub Actions runs localization/profile tests with Lua 5.4 and checks addon
+syntax with Lua 5.1. The test harness uses Lua 5.4's isolated `loadfile`
+environment; the addon itself remains compatible with the game's Lua syntax.
+
+The `Publish release` workflow tests and packages a pushed version tag, validates
+the installation ZIP, then publishes it to GitHub and CurseForge project
+**1798629**, targeting **WoW Forever 1.60.1**. Third-party actions are pinned to
+commits. The repository secret `CURSEFORGE_API_TOKEN` holds the upload token.
+Never commit that token.
+
+1. Update `## Version` in the TOC and add the version's changelog.
+2. Commit and push the changes.
+3. Create and push an annotated tag, for example:
+
+```sh
+git tag -a v0.3.1-beta.1 -m "v0.3.1-beta.1"
+git push origin v0.3.1-beta.1
+```
+
+The TOC version for this example is `0.3.1`. Tags ending in `-alpha.N` upload
+as alpha; `-beta.N` tags upload as beta. A plain tag such as `v0.3.1` uploads
+as a regular release.
+
+Starting the workflow manually performs tests and a packaging dry run **without
+upload credentials**. Only pushed version tags publish. Existing releases are
+not recreated by adding or manually testing this workflow.
+
+CurseForge moderation can delay publication after a successful upload.
+Before retrying a failed publishing run, check both sites: an upload might
+already have succeeded. Uploads are not transactionally idempotent across
+GitHub and CurseForge. Do not force-push published version tags.
